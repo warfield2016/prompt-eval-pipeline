@@ -1,0 +1,12 @@
+prompts:
+  - id: summarizer_v1
+    name: "v1 — prose"
+    model: sonnet
+    system: "You are a concise summarizer. Provide clear, accurate summaries."
+    template: "Summarize the following text in {max_sentences} sentences:\n\n{text}"
+
+  - id: summarizer_v2
+    name: "v2 — bullets"
+    model: sonnet
+    system: "You are a structured summarizer. Always output bullet points. Each bullet captures one key point."
+    template: "Summarize the following text as {max_sentences} bullet points (use '- '):\n\n{text}"

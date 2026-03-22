@@ -1,0 +1,53 @@
+test_cases:
+  - id: fed_rate_hold
+    description: "Short news article — Fed holds rates"
+    inputs:
+      text: |
+        The Federal Reserve held interest rates steady on Wednesday, keeping its benchmark
+        rate in the 5.25%-5.50% range for the sixth consecutive meeting. Fed Chair Jerome
+        Powell indicated that while inflation has eased from its peak, policymakers need
+        more evidence that price pressures are sustainably moving toward the 2% target
+        before considering rate cuts. Markets had widely expected the decision, but investors
+        were closely watching Powell's press conference for clues about the timing of
+        potential rate reductions later this year.
+      max_sentences: "2"
+    checks:
+      heuristics:
+        - type: max_words
+          value: 80
+        - type: contains_any
+          values: ["Federal Reserve", "interest rate", "Fed", "rate"]
+        - type: no_pii
+      judge_rubric: |
+        Score on these criteria (1-5 each):
+        1. Accuracy — faithfully represents the source, nothing fabricated
+        2. Conciseness — roughly the requested length (2 sentences or 2 bullets)
+        3. Completeness — captures the key facts (rates held, inflation threshold, market reaction)
+        Return ONLY valid JSON: {"accuracy": N, "conciseness": N, "completeness": N, "reasoning": "..."}
+
+  - id: k8s_overview
+    description: "Technical docs — Kubernetes architecture"
+    inputs:
+      text: |
+        Kubernetes uses a declarative configuration model where users specify the desired
+        state of their applications and infrastructure. The control plane continuously
+        monitors the actual state and works to reconcile any differences. Pods are the
+        smallest deployable units, consisting of one or more containers that share storage
+        and network resources. Services provide stable network endpoints for sets of pods,
+        enabling load balancing and service discovery. Deployments manage the rollout and
+        scaling of pod replicas, supporting rolling updates and rollbacks to ensure zero
+        downtime during application updates.
+      max_sentences: "3"
+    checks:
+      heuristics:
+        - type: max_words
+          value: 120
+        - type: contains_any
+          values: ["Kubernetes", "pod", "container", "deployment"]
+        - type: no_pii
+      judge_rubric: |
+        Score on these criteria (1-5 each):
+        1. Accuracy — faithfully represents the source material
+        2. Conciseness — roughly the requested length (3 sentences or 3 bullets)
+        3. Technical correctness — terms like pods, services, deployments, control plane used properly
+        Return ONLY valid JSON: {"accuracy": N, "conciseness": N, "technical_correctness": N, "reasoning": "..."}
