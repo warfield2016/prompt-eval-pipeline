@@ -1,5 +1,7 @@
 # prompt-eval
 
+[![CI](https://github.com/warfield2016/prompt-eval-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/warfield2016/prompt-eval-pipeline/actions/workflows/ci.yml)
+
 A lightweight CLI tool for systematically evaluating prompt variations against test cases. Instead of eyeballing outputs and guessing whether a prompt change helped, you define your prompts and expected behaviors in YAML, run `python run_eval.py`, and get a scored comparison table in your terminal plus a CSV export for deeper analysis.
 
 ## Why
